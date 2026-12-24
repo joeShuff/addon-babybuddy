@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2.11.1
+### ⬆️ Updated
+- New UI: logging takes one tap from the home page, and forms are shorter ([joeShuff/babybuddy#25](https://github.com/joeShuff/babybuddy/pull/25)). Your data is not changed.
+### 🆕 Added
+- New UI: quick timers on every page. Stopping one saves the entry, with Edit and Undo.
+- New UI: pick a medication you gave before and the rest is filled in from last time.
+
 ## 2.11.0-1
 ### ⬆️ Updated
 - Builds from [joeShuff/babybuddy](https://github.com/joeShuff/babybuddy) (2.11.0 plus the new React UI and the picture fix) instead of using the original prebuilt image. Home Assistant builds it on your machine, so installing takes several minutes.
