@@ -10,8 +10,8 @@ This add-on has its own storage, so it starts empty. To bring over entries, pict
 2. In the **Terminal & SSH** add-on, make a backup of it and copy that to the share folder:
 
    ```sh
-   ha backups new --name baby-buddy-move --addons 68152197_baby_buddy
-   cp "$(ls -t /backup/*.tar | head -1)" /share/baby-buddy-import.tar
+   ha backups new --name baby-buddy-move --app 68152197_baby_buddy --filename baby-buddy-move.tar --location=.local
+   cp /backup/baby-buddy-move.tar /share/baby-buddy-import.tar
    ```
 
 3. Start this add-on. It imports the file, deletes it from the share folder and updates the database. The log says `Import finished`.
