@@ -41,6 +41,8 @@ rm -rf /app/babybuddy/{data,media}
 #ln -s /config/data /app/babybuddy/data
 #ln -s /config/media /app/babybuddy/media
 
+babybuddy-import || bashio::exit.nok "Import failed, not starting. See the messages above."
+
 mkdir -p /data/{data,media}
 ln -s /data/data /config/data
 ln -s /data/data /app/babybuddy/data

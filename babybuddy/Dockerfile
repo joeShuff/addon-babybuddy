@@ -2,10 +2,10 @@ ARG BUILD_FROM=ghcr.io/hassio-addons/base:21.0.5
 # hadolint ignore=DL3006
 FROM ${BUILD_FROM}
 
-# Optional: BABYBUDDY_GIT_REF + BABYBUDDY_GIT_URL clone that ref instead of the
-# v2.10.0 tarball (build.yaml `args` or docker --build-arg). Leave unset for release builds.
-ARG BABYBUDDY_GIT_REF=
-ARG BABYBUDDY_GIT_URL=https://github.com/babybuddy/babybuddy.git
+# Baby Buddy commit to install. To ship newer code, change this together with
+# `version` in config.yaml (see how_to_release.md). Use a commit, not a branch:
+# Docker caches the download, so a branch name would keep installing old code.
+ARG BABYBUDDY_REF=ef2fe662dfd9944938acb36a6d1f898b25c2375f
 
 VOLUME ["/run"]
 
@@ -13,24 +13,10 @@ VOLUME ["/run"]
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
 RUN \
-  if [[ -n "${BABYBUDDY_GIT_REF}" ]]; then \
-    apk add --no-cache git && \
-    echo "**** cloning babybuddy (${BABYBUDDY_GIT_REF}) ****" && \
-    git clone --branch "${BABYBUDDY_GIT_REF}" --depth 1 "${BABYBUDDY_GIT_URL}" /tmp/babybuddy-src && \
-    mkdir -p /app/babybuddy && \
-    cp -a /tmp/babybuddy-src/. /app/babybuddy/ && \
-    rm -rf /tmp/babybuddy-src && \
-    apk del --no-cache git; \
-  else \
-    echo "**** downloading babybuddy v2.11.0 tarball ****" && \
-    curl -o \
-    /tmp/babybuddy.tar.gz -L \
-    "https://github.com/babybuddy/babybuddy/archive/refs/tags/v2.11.0.tar.gz" && \
-    mkdir -p /app/babybuddy && \
-    tar xf \
-    /tmp/babybuddy.tar.gz -C \
-    /app/babybuddy --strip-components=1; \
-  fi
+  echo "**** downloading babybuddy ${BABYBUDDY_REF} ****" && \
+  mkdir -p /app/babybuddy && \
+  curl -fsSL "https://github.com/joeShuff/babybuddy/archive/${BABYBUDDY_REF}.tar.gz" \
+    | tar xz -C /app/babybuddy --strip-components=1
 
 # hadolint ignore=DL3003
 RUN apk upgrade --no-cache && apk add --no-cache musl libcrypto3 libssl3

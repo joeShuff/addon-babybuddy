@@ -1,0 +1,55 @@
+#!/command/with-contenv bashio
+# shellcheck shell=bash
+# One-time import of another Baby Buddy add-on's data from a Home Assistant
+# backup in the share folder. Nothing is changed until the backup is checked.
+
+import_file="/share/baby-buddy-import.tar"
+work="/data/import"
+
+[[ -f "${import_file}" ]] || exit 0
+
+fail() {
+    bashio::log.error "${1}"
+    bashio::log.error "Nothing was imported. Replace or delete ${import_file}, then start again."
+    rm -rf "${work}"
+    exit 1
+}
+
+bashio::log.info "Importing Baby Buddy data from ${import_file}..."
+rm -rf "${work}"
+mkdir -p "${work}"
+
+inner="$(tar tf "${import_file}" 2>/dev/null | grep -E '(^|/)[a-z0-9]+_baby_buddy\.tar(\.gz)?$' | head -n 1 || true)"
+[[ -n "${inner}" ]] || fail "This file is not a backup that contains Baby Buddy."
+
+tar xf "${import_file}" -C "${work}" "${inner}" || fail "The backup could not be read."
+# tar detects by itself whether the inner archive is compressed.
+tar xf "${work}/${inner}" -C "${work}" 2>/dev/null \
+    || fail "The Baby Buddy data could not be read. The backup may be encrypted or damaged."
+
+new="${work}/data"
+[[ -f "${new}/data/db.sqlite3" ]] || fail "The backup has no Baby Buddy database."
+python3 - "${new}/data/db.sqlite3" <<'PY' || fail "The database in the backup is damaged."
+import sqlite3, sys
+
+db = sqlite3.connect(sys.argv[1])
+assert db.execute("PRAGMA integrity_check").fetchone()[0] == "ok"
+db.execute("SELECT count(*) FROM core_child")
+PY
+
+# Remove the file before switching over, so that a later start can never import
+# the same old data on top of newer entries.
+rm "${import_file}" || fail "${import_file} could not be deleted."
+
+old="/data/before-import-$(date +%Y%m%d-%H%M%S)"
+for item in data media .secretkey; do
+    if [[ -e "/data/${item}" ]]; then
+        mkdir -p "${old}"
+        mv "/data/${item}" "${old}/" || exit 1
+    fi
+    if [[ -e "${new}/${item}" ]]; then
+        mv "${new}/${item}" "/data/${item}" || exit 1
+    fi
+done
+rm -rf "${work}"
+bashio::log.info "Import finished."

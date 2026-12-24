@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2.11.0-1
+### ⬆️ Updated
+- Builds from [joeShuff/babybuddy](https://github.com/joeShuff/babybuddy) (2.11.0 plus the new React UI and the picture fix) instead of using the original prebuilt image. Home Assistant builds it on your machine, so installing takes several minutes.
+### 🆕 Added
+- One-time import of entries and pictures from another Baby Buddy add-on. See the documentation tab.
+
 ## 2.10.0
 ### ⬆️ Updated
 - Bumps bundled Baby Buddy to [2.10.0](https://github.com/babybuddy/babybuddy/releases/tag/v2.10.0) (from 2.9.2).

@@ -1,15 +1,17 @@
 ---
-name: Baby Buddy
-version: 2.11.0
+name: Baby Buddy (fork)
+version: 2.11.0-1
 homeassistant: 2023.6.2
 slug: baby_buddy
-image: "ottpeterr/image-{arch}-babybuddy"
 description: Track sleep, feedings, diaper changes, tummy time and more!
-url: https://github.com/OttPeterR/addon-babybuddy
+url: https://github.com/joeShuff/addon-babybuddy
 arch:
   - aarch64
   - amd64
 init: false
+map:
+  - type: share
+    read_only: false
 panel_icon: hass:baby-bottle
 ingress: true
 ingress_port: 1337
