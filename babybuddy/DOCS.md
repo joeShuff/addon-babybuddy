@@ -1,6 +1,24 @@
 # Home Assistant Add-on: Baby Buddy
 
-[BabyBuddy](https://github.com/babybuddy/babybuddy), wrapped into a Home Assistant addon
+[BabyBuddy](https://github.com/babybuddy/babybuddy), wrapped into a Home Assistant addon. This fork installs [joeShuff/babybuddy](https://github.com/joeShuff/babybuddy).
+
+## Moving data from another Baby Buddy add-on
+
+This add-on has its own storage, so it starts empty. To bring over entries, pictures and logins from the original add-on (`68152197_baby_buddy`):
+
+1. Stop the original add-on and turn off its **Start on boot** and **Watchdog**.
+2. In the **Terminal & SSH** add-on, make a backup of it and copy that to the share folder:
+
+   ```sh
+   ha backups new --name baby-buddy-move --addons 68152197_baby_buddy
+   cp "$(ls -t /backup/*.tar | head -1)" /share/baby-buddy-import.tar
+   ```
+
+3. Start this add-on. It imports the file, deletes it from the share folder and updates the database. The log says `Import finished`.
+
+If the file isn't a readable Baby Buddy backup (for example because it is encrypted), the add-on stops without changing anything. Delete `/share/baby-buddy-import.tar` to start without importing. Data that this add-on already had is kept in `/data/before-import-<time>`.
+
+The original add-on and its data are not changed. Its version can't open a database that this add-on has updated, so go back by starting the original add-on, not by copying data back.
 
 ## Config Options
 

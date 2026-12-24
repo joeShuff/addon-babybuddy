@@ -34,8 +34,10 @@ This addon only runs Baby Buddy, if you would like to see some of the data as se
 Add this addon-repo to your home assistant by going to to **Settings** -> **Add-ons** -> **Add-on Store** and add this URL as an additional repository:
 
 ```txt
-https://github.com/OttPeterR/addon-babybuddy
+https://github.com/joeShuff/addon-babybuddy
 ```
+
+This fork builds [joeShuff/babybuddy](https://github.com/joeShuff/babybuddy) on your machine, so installing takes several minutes. It is a separate add-on from the original: see [Moving data](babybuddy/DOCS.md#moving-data-from-another-baby-buddy-add-on).
 
 ### Additional setup for HTTPS via NGINX (using your own domain)
 
@@ -49,7 +51,7 @@ Follow these additional instructions if your Home Assistant instance is set up s
 
 3. Forward port `80` and `443` on your router to your Home Assistant machine. These ports will be sent to the Nginx Proxy Manager add-on, and not directly to Home Assistant Core. This will allow you to access Baby Buddy via HTTPS on your domain.
 
-4. On the Nginx Proxy Manager admin dashboard, navigate to **Hosts** -> **Proxy Hosts** -> **Add Proxy Host**. Enter the domain you want to use to access Baby Budy (e.g., `babybuddy.example.duckdns.org`). Use `http` as the scheme (i.e., how Baby Buddy is accessed locally). Enter the hostname of the Baby Buddy addon container on the Home Assistant internal network. This hostname is most liekly `68152197-baby-buddy` unless you installed the Baby Buddy addon in a non-standard way (e.g., if you copied the source to your local addons directory, the hostname would instead be `local-baby-buddy`). Enter `1337` as the forward port (This is the port that Baby Buddy would expect Ingress to use, but we'll use it with this approach too.) Under the **SSL** tab, select **_Request a new SSL certificate_** and check **_Force SSL_** and agree.
+4. On the Nginx Proxy Manager admin dashboard, navigate to **Hosts** -> **Proxy Hosts** -> **Add Proxy Host**. Enter the domain you want to use to access Baby Budy (e.g., `babybuddy.example.duckdns.org`). Use `http` as the scheme (i.e., how Baby Buddy is accessed locally). Enter the hostname of the Baby Buddy addon container on the Home Assistant internal network. This hostname is most likely `c9503033-baby-buddy` unless you installed the Baby Buddy addon in a non-standard way (e.g., if you copied the source to your local addons directory, the hostname would instead be `local-baby-buddy`). Enter `1337` as the forward port (This is the port that Baby Buddy would expect Ingress to use, but we'll use it with this approach too.) Under the **SSL** tab, select **_Request a new SSL certificate_** and check **_Force SSL_** and agree.
 
 5. In the Baby Budy add-on configuration, under `CSRF_TRUSTED_ORIGINS` enter your domain for Baby Buddy (e.g., `https://babybuddy.example.duckdns.org`). If you want to use multiple domains, enter them with a comma and no space (eg `http://baby.example.com,https://babybuddy.mydomain.com`) You do NOT need to expose a port for the web interface.
 

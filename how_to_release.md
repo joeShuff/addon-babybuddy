@@ -1,6 +1,5 @@
-0. Make your new code branch
-1. Ensure you bump the version in `babybuddy/config.yaml`
-2. Create a tag, point at the new branch from step 0. and number the tag the same as in step 1.
-3. Wait for the build to create and publish the tag to GHCR
-4. Merge code into main branch, this will allow all Home Assistant installs to know a new version is available.
+Home Assistant builds this fork's add-on from the `main` branch, so there is no image to publish.
 
+1. Set `BABYBUDDY_REF` in `babybuddy/Dockerfile` to the full commit hash from joeShuff/babybuddy.
+2. Bump `version` in `babybuddy/config.yaml`. Home Assistant only offers an update when this changes.
+3. Merge into `main`. The update shows up in Home Assistant after **Check for updates** in the app store.
