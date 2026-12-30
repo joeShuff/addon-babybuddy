@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 2.11.2
+### 🆕 Added
+- New UI: "Customize home" at the bottom of the home page hides and reorders its sections, saved per user ([joeShuff/babybuddy#26](https://github.com/joeShuff/babybuddy/pull/26)). This adds a table to the database when the add-on starts. Your entries are not changed.
+
 ## 2.11.1
 ### ⬆️ Updated
 - New UI: logging takes one tap from the home page, and forms are shorter ([joeShuff/babybuddy#25](https://github.com/joeShuff/babybuddy/pull/25)). Your data is not changed.

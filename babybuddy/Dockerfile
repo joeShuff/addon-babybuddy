@@ -5,7 +5,7 @@ FROM ${BUILD_FROM}
 # Baby Buddy commit to install. To ship newer code, change this together with
 # `version` in config.yaml (see how_to_release.md). Use a commit, not a branch:
 # Docker caches the download, so a branch name would keep installing old code.
-ARG BABYBUDDY_REF=7adf8af952c1711bce4381fa43e1eda5ae0dc614
+ARG BABYBUDDY_REF=8e5f83a5f0a101a4bcd0acc85880f72da4cc1f07
 
 VOLUME ["/run"]
 
